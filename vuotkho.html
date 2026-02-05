@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hành trình kỳ diệu của Thiện Nhân</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --accent: #e67e22; /* Đổi sang màu cam ấm áp hơn */
+ --text-light: #bf6329;
+ --card-light: rgba(255,255,255,0.92);
+ --text-dark: #fdebd0;
+ --card-dark: rgba(40,28,20,0.95);
+}
+html { scroll-behavior: smooth; }
+
+body {
+ margin: 0;
+ font-family: 'Poppins', sans-serif;
+ color: var(--text-light);
+ background:
+   linear-gradient(rgba(255,247,237,0.85), rgba(255,247,237,0.85)),
+   url("https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1973&auto=format&fit=crop");
+ background-size: cover;
+ background-attachment: fixed;
+ background-position: center;
+ transition: background 0.6s, color 0.6s;
+}
+
+body.dark {
+ color: var(--text-dark);
+ background:
+   linear-gradient(rgba(20,12,8,0.9), rgba(20,12,8,0.9)),
+   url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=2070&auto=format&fit=crop");
+ background-size: cover;
+ background-attachment: fixed;
+}
+
+nav {
+ position: fixed; top: 0; width: 100%; padding: 14px 40px;
+ background:rgba(235, 219, 182, 0.95);
+ display: flex; justify-content: space-between; align-items: center;
+ z-index: 1000; border-bottom: 2px solid var(--accent);
+ box-sizing: border-box;
+}
+
+.nav-left { display: flex; align-items: center; gap: 12px; }
+.nav-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+nav h1 { color: var(--accent); font-size: 18px; margin: 0; }
+nav ul { list-style: none; display: flex; gap: 20px; margin: 0; }
+nav ul li a { color: #6e4406; text-decoration: none; font-size: 14px; }
+
+.toggle { background: var(--accent); border: none; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: 600; color: white; }
+
+.hero {
+ height: 100vh;
+ background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+   url("https://vcdn1-giadinh.vnecdn.net/2021/07/15/8-1626343542-5321-1626343602.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=GfV_770L_0u25k6k3X_58Q");
+ background-size: cover; background-position: center;
+ display: flex; flex-direction: column; align-items: center; justify-content: center;
+ padding: 0 20px; color: #fff; text-align: center;
+}
+
+.hero-text { max-width: 800px; margin-bottom: 30px; }
+.hero-text h1 { font-family: 'Playfair Display', serif; font-size: 55px; margin-bottom: 15px; color: var(--accent); line-height: 1.1; }
+.hero-text p { font-size: 18px; line-height: 1.6; }
+
+.video-container {
+ width: 100%; max-width: 600px; aspect-ratio: 16 / 9;
+ border: 3px solid var(--accent); border-radius: 12px;
+ overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.video-container iframe { width: 100%; height: 100%; border: none; }
+
+section.content { min-height: 100vh; padding: 120px 12% 60px; opacity: 0; transform: translateY(60px); transition: 1s ease; }
+section.content.show { opacity: 1; transform: translateY(0); }
+
+h2 { font-size: 32px; margin-bottom: 20px; color: var(--text-light); }
+body.dark h2 { color: var(--accent); }
+h2::after { content: ""; width: 60px; height: 4px; background: var(--accent); display: block; margin-top: 8px; border-radius: 10px; }
+
+.card {
+ background: var(--card-light); padding: 40px; border-radius: 20px;
+ box-shadow: 0 15px 35px rgba(0,0,0,0.1); line-height: 1.8; text-align: justify;
+}
+body.dark .card { background: var(--card-dark); }
+
+.story-img { width: 100%; border-radius: 16px; margin-top: 25px; box-shadow: 0 8px 15px rgba(0,0,0,0.15); }
+
+footer { text-align: center; padding: 50px; background: #000; color: #fff; }
+
+@media(max-width:768px){
+ .hero-text h1 { font-size: 35px; }
+ .hero { padding-top: 80px; height: auto; padding-bottom: 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="nav-left">
+   <img class="nav-avatar" src="thiennhan_avatar.jpg" alt="Thiện Nhân">
+   <h1>Hành trình Thiện Nhân</h1>
+ </div>
+ <ul>
+   <li><a href="#s1">Biến cố</a></li>
+   <li><a href="#s2">Hồi sinh</a></li>
+   <li><a href="#s3">Nghị lực</a></li>
+   <li><a href="#s4">Lan tỏa</a></li>
+ </ul>
+ <button class="toggle" onclick="toggleMode()">🌙 / ☀️</button>
+</nav>
+
+<section class="hero">
+ <div class="hero-text">
+   <h1>"Chú lính chì" Thiện Nhân</h1>
+   <p>Câu chuyện về một sinh linh nhỏ bé đã chiến thắng tử thần, viết nên một huyền thoại hiện đại về sự sống và tình mẫu tử không biên giới.</p>
+ </div>
+ <div class="video-container">
+    <iframe src="https://youtu.be/ytcOzDMF0p4?si=Ww1BpI93Uh7TL-w6" title="Hành trình Thiện Nhân" allowfullscreen></iframe>
+ </div>
+</section>
+
+<section id="s1" class="content">
+ <h2>1. Đứa trẻ từ cõi chết trở về</h2>
+ <div class="card">
+   <p>Năm 2006, tại một khu rừng hoang ở Núi Thành, Quảng Nam, người ta tìm thấy một bé trai sơ sinh bị bỏ rơi trong tình trạng vô cùng thương tâm. Em đã bị thú hoang cắn mất một chân và bộ phận sinh dục, máu đã khô lại trên cơ thể nhỏ bé. Nhưng một phép màu nào đó đã giữ em lại với sự sống suốt 72 giờ đồng hồ đơn độc giữa rừng sâu.</p>
+   <p>Được người dân phát hiện và đặt tên là Thiện Nhân, em bắt đầu những ngày tháng đầu đời đầy đau đớn trong bệnh viện, nhưng trong đôi mắt ấy luôn ánh lên một sự sống mãnh liệt đến lạ kỳ.</p>
+   <img class="story-img" src="thiennhan1.jpg">
+ </div>
+</section>
+
+<section id="s2" class="content">
+ <h2>2. Tình mẹ không biên giới</h2>
+ <div class="card">
+   <p>Cuộc đời Thiện Nhân thực sự bước sang một trang mới khi em gặp được chị Trần Mai Anh. Từ một người mẹ xa lạ, chị đã quyết định nhận nuôi em, đưa em về Hà Nội và bắt đầu hành trình dài hơn một thập kỷ đi khắp thế giới để tìm lại cơ thể vẹn tròn cho Nhân.</p>
+   <ul>
+      <li><strong>Mẹ Mai Anh:</strong> Người phụ nữ bé nhỏ nhưng mang trái tim vĩ đại, đã kiên cường vượt qua mọi định kiến và khó khăn để cứu lấy cuộc đời Nhân.</li>
+      <li><strong>Hành trình vạn dặm:</strong> Hàng chục chuyến bay từ Việt Nam sang Mỹ, Ý, Đức để thực hiện những ca phẫu thuật tái tạo phức tạp.</li>
+      <li><strong>Sự thấu cảm:</strong> Thiện Nhân không chỉ có một người mẹ, mà còn có những người cha nuôi là bác sĩ quốc tế sẵn sàng cứu giúp em không vụ lợi.</li>
+   </ul>
+   <img class="story-img" src="thiennhan3.jpg">
+ </div>
+</section>
+
+<section id="s3" class="content">
+ <h2>3. Nghị lực của "Chú lính chì"</h2>
+ <div class="card">
+   <p>Lớn lên với một chiếc chân giả, Thiện Nhân chưa bao giờ coi mình là một người khuyết tật. Em vẫn chạy bộ, đá bóng, leo núi và học tập như bao bạn bè đồng trang lứa. Nụ cười rạng rỡ của em chính là câu trả lời mạnh mẽ nhất cho những khó khăn mà em đã đi qua.</p>
+   <p>Em học cách chấp nhận khiếm khuyết của cơ thể mình bằng thái độ lạc quan nhất. "Chú lính chì" năm nào giờ đã trở thành một cậu thiếu niên cao lớn, đầy tình cảm và bản lĩnh.</p>
+   <img class="story-img" src="thiennhan2.jpg">
+ </div>
+</section>
+
+<section id="s4" class="content">
+ <h2>4. Quỹ "Thiện Nhân và những người bạn"</h2>
+ <div class="card">
+   <p>Câu chuyện của Nhân không dừng lại ở cá nhân em. Từ hành trình của Nhân, Quỹ "Thiện Nhân và những người bạn" đã ra đời, mang cơ hội phẫu thuật tái tạo bộ phận sinh dục cho hàng ngàn trẻ em khác có cùng hoàn cảnh tại Việt Nam.</p>
+   <p>Di sản của em không phải là những bài viết hay tác phẩm văn học, mà là <strong>niềm hy vọng</strong> được lan tỏa tới hàng ngàn gia đình, là lời khẳng định rằng: Dù cuộc đời có nghiệt ngã đến đâu, tình yêu thương và nghị lực sẽ luôn tạo nên những phép màu có thật.</p>
+   <img class="story-img" src="thiennhan5.jpg">
+ </div>
+</section>
+
+<footer>
+ <p>Dự án "Nghị Lực Sống" – Hành trình "Chú lính chì" Thiện Nhân</p>
+ <p style="font-size:14px; opacity: 0.8;">Người thực hiện: Nguyễn Thái Khang</p>
+</footer>
+
+<script>
+function toggleMode() { document.body.classList.toggle("dark"); }
+const sections = document.querySelectorAll(".content");
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("show"); });
+}, { threshold: 0.1 });
+sections.forEach(sec => observer.observe(sec));
+</script>
+
+</body>
+</html>

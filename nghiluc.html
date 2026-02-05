@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thầy Nguyễn Ngọc Ký – Hành trình nghị lực</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --accent: #f1c40f;
+ --text-light: #3f2a1d;
+ --card-light: rgba(255,255,255,0.92);
+ --text-dark: #fdebd0;
+ --card-dark: rgba(40,28,20,0.95);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+ margin: 0;
+ font-family: 'Poppins', sans-serif;
+ color: var(--text-light);
+ /* NỀN SÁCH VỞ CHO CHẾ ĐỘ SÁNG */
+ background:
+   linear-gradient(rgba(255,247,237,0.85), rgba(255,247,237,0.85)),
+   url("https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1973&auto=format&fit=crop");
+ background-size: cover;
+ background-attachment: fixed;
+ background-position: center;
+ transition: background 0.6s, color 0.6s;
+}
+
+body.dark {
+ color: var(--text-dark);
+ /* NỀN THƯ VIỆN SÁCH CHO CHẾ ĐỘ TỐI */
+ background:
+   linear-gradient(rgba(20,12,8,0.9), rgba(20,12,8,0.9)),
+   url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&w=2070&auto=format&fit=crop");
+ background-size: cover;
+ background-attachment: fixed;
+ background-position: center;
+}
+
+nav {
+ position: fixed;
+ top: 0;
+ width: 100%;
+ padding: 14px 40px;
+ background: rgba(0,0,0,0.95);
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ z-index: 1000;
+ border-bottom: 2px solid var(--accent);
+ box-sizing: border-box;
+}
+
+.nav-left { display: flex; align-items: center; gap: 12px; }
+.nav-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+nav h1 { color: var(--accent); font-size: 18px; margin: 0; }
+
+nav ul { list-style: none; display: flex; gap: 20px; margin: 0; }
+nav ul li a { color: #fdebd0; text-decoration: none; font-size: 14px; transition: 0.3s; }
+nav ul li a:hover { color: var(--accent); }
+
+.toggle { background: var(--accent); border: none; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: 600; }
+
+.hero {
+ height: 100vh;
+ background:
+   linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+   url("https://vcdn1-giaitri.vnecdn.net/2022/09/28/nguyen-ngoc-ky-1664326551-7647-1664326658.jpg");
+ background-size: cover;
+ background-position: center;
+ display: flex;
+ align-items: center;
+ padding: 0 100px;
+ color: #fff;
+}
+
+.hero-text { max-width: 65%; }
+.hero-text h1 { font-family: 'Playfair Display', serif; font-size: 64px; margin-bottom: 20px; color: var(--accent); line-height: 1.1; }
+.hero-text p { font-size: 20px; line-height: 1.8; font-weight: 300; }
+
+section.content { min-height: 100vh; padding: 120px 12% 60px; opacity: 0; transform: translateY(60px); transition: 1s ease; }
+section.content.show { opacity: 1; transform: translateY(0); }
+
+h2 { font-size: 36px; margin-bottom: 20px; color: var(--text-light); }
+body.dark h2 { color: var(--accent); }
+
+h2::after { content: ""; width: 80px; height: 4px; background: var(--accent); display: block; margin-top: 8px; border-radius: 10px; }
+
+.card {
+ background: var(--card-light);
+ padding: 40px;
+ border-radius: 20px;
+ box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+ line-height: 2;
+ text-align: justify;
+ font-size: 1.1rem;
+}
+
+body.dark .card { background: var(--card-dark); }
+
+.story-img {
+ width: 100%;
+ max-height: 480px;
+ object-fit: cover;
+ border-radius: 16px;
+ margin-top: 25px;
+ box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+
+footer { text-align: center; padding: 50px; background: #000; color: #fff; }
+
+@media(max-width:768px){
+ .hero { padding: 40px; }
+ .hero-text h1 { font-size: 40px; }
+ .hero-text { max-width: 100%; }
+ nav ul { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="nav-left">
+   <img class="nav-avatar" src="ngocky6.jpg" alt="Thầy Nguyễn Ngọc Ký">
+   <h1>Nguyễn Ngọc Ký</h1>
+ </div>
+ <ul>
+   <li><a href="#s1">Khởi đầu</a></li>
+   <li><a href="#s2">Nỗ lực</a></li>
+   <li><a href="#s3">Cống hiến</a></li>
+   <li><a href="#s4">Di sản</a></li>
+ </ul>
+ <button class="toggle" onclick="toggleMode()">🌙 / ☀️</button>
+</nav>
+
+<section class="hero">
+ <div class="hero-text">
+   <h1>Nguyễn Ngọc Ký<br>Huyền thoại Việt</h1>
+   <p>
+      Nhà giáo Ưu tú, biểu tượng bất diệt cho tinh thần thép, người đã chứng minh 
+      rằng nghịch cảnh chỉ là thuốc thử cho những tâm hồn vĩ đại.
+   </p>
+ </div>
+ <div class="video-wrapper">
+      <iframe 
+        src="https://www.youtube.com/embed/335FLxTzOhU" 
+        title="Thầy giáo Nguyễn Ngọc Ký - Biểu tượng tinh thần hiếu học" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+        allowfullscreen>
+      </iframe>
+   </div>
+</section>
+
+<section id="s1" class="content">
+ <h2>1. Tuổi thơ và Nghịch cảnh</h2>
+ <div class="card">
+   <p>
+      Thầy Nguyễn Ngọc Ký sinh năm 1947 tại vùng quê nghèo Hải Hậu, Nam Định. Cuộc đời ông yên bình cho đến năm lên 4 tuổi, 
+      một trận sốt bại liệt ác nghiệt đã cướp đi vĩnh viễn khả năng vận động của đôi tay. Trong khi bạn bè đồng trang lứa 
+      có thể tung tăng chạy nhảy và cầm bút viết chữ, ông chỉ có thể nhìn đôi tay buông thõng trong bất lực.
+   </p>
+   <p>
+      Gia đình đã tìm mọi cách chạy chữa nhưng vô vọng. Tuy nhiên, thay vì đầu hàng số phận và chấp nhận một cuộc đời 
+      ẩn mình, cậu bé Ký đã nuôi dưỡng một khát vọng mãnh liệt: được đi học để thay đổi cuộc đời.
+   </p>
+   <img class="story-img" src="ngocky1.jpg">
+ </div>
+</section>
+
+<section id="s2" class="content">
+ <h2>2. Hành trình rèn chữ bằng chân</h2>
+ <div class="card">
+   <p>
+      Ngày đầu đến trường, thầy bị từ chối vì không thể viết. Không bỏ cuộc, thầy trở về nhà tự tập kẹp bút chì vào giữa 
+      các ngón chân. Những ngày đầu, bàn chân sưng phồng, những cơn chuột rút đau đến thấu xương khiến thầy nhiều lần 
+      muốn bỏ cuộc. Nhưng hình ảnh ngôi trường và tiếng giảng bài đã thôi thúc thầy đứng dậy.
+   </p>
+   <ul>
+      <li><strong>Khổ luyện:</strong> Thầy tập viết từ trên giấy, trên sân gạch cho đến khi những nét chữ tròn trịa hiện ra.</li>
+      <li><strong>Vượt khó:</strong> Không chỉ viết, thầy còn tập làm mọi việc hằng ngày: từ cắt giấy, đan lát đến sinh hoạt cá nhân bằng đôi chân.</li>
+      <li><strong>Kỳ tích:</strong> Năm 1963, thầy vinh dự được Bác Hồ trao tặng huy hiệu vì thành tích học tập xuất sắc dù mang khuyết tật nặng.</li>
+   </ul>
+   <img class="story-img" src="ngocky7.jpg">
+ </div>
+</section>
+
+<section id="s3" class="content">
+ <h2>3. Sự nghiệp trồng người</h2>
+ <div class="card">
+   <p>
+      Tốt nghiệp khoa Ngữ văn, Đại học Tổng hợp Hà Nội năm 1970, thầy trở về quê làm giáo viên. Thầy không dạy học bằng tay, 
+      thầy dạy bằng cả trái tim và đôi chân kỳ diệu. Hình ảnh người thầy kẹp phấn vào chân viết lên bảng những bài giảng 
+      về đạo đức, về văn chương đã trở thành biểu tượng sống động nhất của ngành giáo dục Việt Nam.
+   </p>
+   <p>
+      Năm 1992, thầy nhận danh hiệu <strong>Nhà giáo Ưu tú</strong>. Thầy đã dành cả đời mình để không chỉ truyền đạt 
+      kiến thức, mà còn là người thắp lửa, truyền cảm hứng sống cho hàng triệu học trò trên khắp mọi miền Tổ quốc qua 
+      các buổi diễn thuyết và những trang viết tâm huyết.
+   </p>
+   <img class="story-img" src="ngocky2.jpg">
+ </div>
+</section>
+
+<section id="s4" class="content">
+ <h2>4. Di sản để lại</h2>
+ <div class="card">
+   <p>
+      Thầy Nguyễn Ngọc Ký đã rời xa cõi tạm vào tháng 9/2022, nhưng di sản thầy để lại là vô giá. Cuốn tự truyện 
+      <em>"Tôi đi học"</em> đã trở thành cuốn sách gối đầu giường, tiếp thêm sức mạnh cho những ai đang bế tắc trong cuộc sống.
+   </p>
+   <p>
+      Thầy đã chứng minh một chân lý đơn giản nhưng vĩ đại: "Không có gì là không thể nếu ta có đủ ý chí". Thầy mất đi 
+      đôi tay, nhưng thầy đã viết nên một trang sử vàng về nghị lực, để lại cho đời những tác phẩm thơ văn và một 
+      nhân cách lớn lao mãi mãi xanh tươi.
+   </p>
+   <img class="story-img" src="ngocky3.jpg">
+ </div>
+</section>
+
+<footer>
+ <p>Dự án "Ánh Đèn Khuya" – Hành trình Thầy Nguyễn Ngọc Ký</p>
+ <p style="font-size:14px; opacity: 0.8;">Người thực hiện: Thái Lê Gia Khang</p>
+</footer>
+
+<script>
+function toggleMode() { document.body.classList.toggle("dark"); }
+
+const sections = document.querySelectorAll(".content");
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+   if (entry.isIntersecting) entry.target.classList.add("show");
+ });
+}, { threshold: 0.1 });
+
+sections.forEach(sec => observer.observe(sec));
+</script>
+
+</body>
+</html>
